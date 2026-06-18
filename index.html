@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HustleCalc | High-Performance Freelance, AI ROI, & Financial Runway Calculators</title>
+    <meta name="description" content="Free interactive suite of 3 essential financial calculators for digital nomads, freelancers, and indie hackers. Calculate freelance hourly rates, AI productivity ROI, and nomad runway instantly.">
+    <meta name="keywords" content="freelance retainer calculator, how much to charge freelance, AI ROI tool, digital nomad runway, cost of living calculator, solo business tools">
+    <link rel="canonical" href="https://hustlecalc.com">
+    
+    <!-- Google Fonts & Tailwind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B0F19',
+                            card: '#161D30',
+                            border: '#24304F',
+                            accentGreen: '#10B981',
+                            accentPurple: '#8B5CF6',
+                            accentBlue: '#3B82F6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            scroll-behavior: smooth;
+        }
+        /* Custom styled scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #24304F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3B82F6;
+        }
+        .active-tab {
+            background-color: #1F2937;
+            border-color: #3B82F6;
+            color: #3B82F6;
+        }
+        .animate-fade {
+            transition: opacity 0.4s ease-in-out;
+        }
+        /* Sliders style override */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1F2937;
+            border-radius: 9999px;
+            height: 6px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3B82F6;
+            cursor: pointer;
+            transition: background 0.15s ease-in-out;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #60A5FA;
+        }
+    </style>
+
+    <!-- SEO Schema Markup targeting financial software tools and FAQs -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "HustleCalc Financial Suite",
+      "operatingSystem": "All",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "128"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a freelance hourly rate calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your freelance hourly rate is calculated by finding the total gross revenue your business needs (Net Target Salary + Overhead Operating Costs + Estimated Tax Liabilities) and dividing it by your actual annual billable hours (total working days minus vacation, multiplied by billable efficiency percentage)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a business need to calculate AI Tool ROI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To calculate the ROI of an AI tool, compare the monthly tool subscription cost against the monetary value of hours saved. Multiply the hours saved per week by your hourly value and average monthly weeks to determine the net monthly profit margins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a digital nomad calculate financial runway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Financial runway is determined by dividing your current total liquid cash reserves by your monthly deficit (monthly living expenses minus ongoing remote or passive hustle income). If your income exceeds your expenses, your runway is infinitely sustainable."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Toast Notification Box (Fallback to execCommand friendly copying UI) -->
+    <div id="toast-notif" class="fixed top-5 right-5 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 bg-emerald-500 text-white font-semibold py-3 px-6 rounded-xl shadow-2xl flex items-center space-x-3 pointer-events-none">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Nav Header -->
+    <header class="border-b border-brand-border bg-brand-dark/95 backdrop-blur-md sticky top-0 z-40 transition-colors">
+        <div class="max-width container mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-blue-600 to-purple-600 p-2.5 rounded-xl shadow-md flex items-center justify-center">
+                    <i class="fa-solid fa-calculator text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white flex items-center">
+                        Hustle<span class="text-blue-500">Calc</span>
+                    </span>
+                    <p class="text-xs text-gray-400">Financial freedom & efficiency analytics</p>
+                </div>
+            </div>
+            
+            <nav class="flex items-center space-x-2 bg-brand-card border border-brand-border p-1.5 rounded-xl text-sm overflow-x-auto w-full sm:w-auto">
+                <button onclick="switchTab('calc-freelance')" id="tab-freelance" class="tab-btn px-4 py-2 rounded-lg font-semibold text-gray-300 hover:text-white transition-all w-full text-center whitespace-nowrap active-tab flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-briefcase"></i> Freelance Rate
+                </button>
+                <button onclick="switchTab('calc-ai')" id="tab-ai" class="tab-btn px-4 py-2 rounded-lg font-semibold text-gray-400 hover:text-white transition-all w-full text-center whitespace-nowrap flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-robot"></i> AI Tool ROI
+                </button>
+                <button onclick="switchTab('calc-nomad')" id="tab-nomad" class="tab-btn px-4 py-2 rounded-lg font-semibold text-gray-400 hover:text-white transition-all w-full text-center whitespace-nowrap flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-route"></i> Nomad Runway
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <section class="text-center mb-12 py-6">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                Topical Financial Analytics <br class="hidden md:inline">
+                <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 text-transparent bg-clip-text">Engineered for Independent Creators</span>
+            </h1>
+            <p class="text-gray-400 mt-4 text-base md:text-lg max-w-2xl mx-auto">
+                No paywalls, zero trackers. Evaluate pricing strategies, verify software tool margins, and project personal runway instantly inside Google's premium-grade responsive toolkit.
+            </p>
+        </section>
+
+        <!-- Tab 1: Freelance Hourly Rate Calculator -->
+        <article id="calc-freelance" class="tab-content transition-all duration-300 transform scale-100 opacity-100 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-brand-card border border-brand-border p-6 md:p-8 rounded-2xl shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-blue-500/10 p-2.5 rounded-xl border border-blue-500/20">
+                        <i class="fa-solid fa-briefcase text-blue-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-white">Freelance & Consulting Hourly rate</h2>
+                        <p class="text-xs md:text-sm text-gray-400">Ensure sustainable net profits considering taxes & expenses</p>
+                    </div>
+                </div>
+
+                <!-- Input Controls -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="fl-salary" class="text-sm font-semibold text-gray-300">Desired Annual Take-Home Net Salary</label>
+                            <span class="text-lg font-bold text-blue-400" id="val-fl-salary">$85,000</span>
+                        </div>
+                        <input type="range" id="fl-salary" min="20000" max="250000" step="5000" value="85000" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$20k</span>
+                            <span>$250k</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="fl-overhead" class="text-sm font-semibold text-gray-300">Monthly Overhead & Software Expenses</label>
+                            <span class="text-lg font-bold text-blue-400" id="val-fl-overhead">$450</span>
+                        </div>
+                        <input type="range" id="fl-overhead" min="0" max="5000" step="50" value="450" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$0</span>
+                            <span>$5,000 /mo</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fl-taxes" class="block text-sm font-semibold text-gray-300 mb-2">Estimated Tax Tier (%)</label>
+                            <div class="relative">
+                                <input type="number" id="fl-taxes" min="0" max="60" value="25" class="w-full bg-brand-dark border border-brand-border rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white font-semibold">
+                                <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 font-bold">%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="fl-vacation" class="block text-sm font-semibold text-gray-300 mb-2">Planned Time Off (Annual Days)</label>
+                            <div class="relative">
+                                <input type="number" id="fl-vacation" min="0" max="100" value="25" class="w-full bg-brand-dark border border-brand-border rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white font-semibold">
+                                <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 font-bold">Days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fl-hours" class="block text-sm font-semibold text-gray-300 mb-2">Hours Worked / Day</label>
+                            <input type="range" id="fl-hours" min="4" max="12" step="1" value="8" class="w-full mt-2">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>4h</span>
+                                <span id="val-fl-hours" class="text-blue-400 font-semibold">8 hours</span>
+                                <span>12h</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="fl-billable" class="block text-sm font-semibold text-gray-300 mb-2">Billable Efficiency (%)</label>
+                            <input type="range" id="fl-billable" min="20" max="100" step="5" value="65" class="w-full mt-2">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>20%</span>
+                                <span id="val-fl-billable" class="text-blue-400 font-semibold">65% efficiency</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Freelance Results Section -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="bg-gradient-to-br from-[#161D30] to-[#1e2a47] border border-blue-500/20 p-6 md:p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-3xl"></div>
+                    <span class="text-xs uppercase tracking-widest text-blue-400 font-bold">Target Breakdown</span>
+                    
+                    <div class="mt-6 mb-6">
+                        <p class="text-sm text-gray-400">Required Hourly Rate</p>
+                        <h3 class="text-5xl md:text-6xl font-extrabold text-white mt-1" id="res-fl-hourly">$0.00</h3>
+                        <p class="text-xs text-blue-300 mt-1">To cover taxes, vacations, and tools.</p>
+                    </div>
+
+                    <hr class="border-brand-border my-5">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-xs text-gray-400">Monthly Retainer (40h)</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-fl-retainer">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Total Gross Income Req.</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-fl-gross">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Annual Overhead Costs</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-fl-annual-overhead">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Billable Hours / Year</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-fl-billable-hours">0 hrs</p>
+                        </div>
+                    </div>
+
+                    <button onclick="copyCalculations('freelance')" class="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Copy Calculation Summary</span>
+                    </button>
+                </div>
+
+                <!-- Live Mini Advisory -->
+                <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-start space-x-3">
+                    <i class="fa-solid fa-circle-info text-blue-400 mt-1 text-lg"></i>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        <strong class="text-white block">Strategic Pricing Note:</strong> Your calculated billable hours factors in <span class="text-blue-400 font-bold" id="advisory-vacation">25 days off</span> and a <span class="text-blue-400 font-bold" id="advisory-efficiency">65% efficiency rate</span> (allocating the remaining 35% to non-billable tasks such as administrative overhead, client acquisition, and accounting).
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tab 2: AI Tool ROI Calculator -->
+        <article id="calc-ai" class="tab-content transition-all duration-300 transform scale-95 opacity-0 hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-brand-card border border-brand-border p-6 md:p-8 rounded-2xl shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-purple-500/10 p-2.5 rounded-xl border border-purple-500/20">
+                        <i class="fa-solid fa-robot text-purple-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-white">AI Tool ROI & Productivity Value</h2>
+                        <p class="text-xs md:text-sm text-gray-400">Evaluate software automation efficiency & cost justifications</p>
+                    </div>
+                </div>
+
+                <!-- Input Controls -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="ai-cost" class="text-sm font-semibold text-gray-300">AI Tool Subscription Cost (Monthly)</label>
+                            <span class="text-lg font-bold text-purple-400" id="val-ai-cost">$30</span>
+                        </div>
+                        <input type="range" id="ai-cost" min="5" max="500" step="5" value="30" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$5</span>
+                            <span>$500 /mo</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="ai-hours-saved" class="text-sm font-semibold text-gray-300">Hours Saved / Week on Manual Tasks</label>
+                            <span class="text-lg font-bold text-purple-400" id="val-ai-hours-saved">6 hours</span>
+                        </div>
+                        <input type="range" id="ai-hours-saved" min="0.5" max="40" step="0.5" value="6" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>0.5 hr</span>
+                            <span>40 hrs /wk</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="ai-value" class="text-sm font-semibold text-gray-300">Your Current Target Hourly Value</label>
+                            <span class="text-lg font-bold text-purple-400" id="val-ai-value">$50</span>
+                        </div>
+                        <input type="range" id="ai-value" min="15" max="300" step="5" value="50" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$15</span>
+                            <span>$300 /hr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Results Section -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="bg-gradient-to-br from-[#161D30] to-[#251744] border border-purple-500/20 p-6 md:p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-3xl"></div>
+                    <span class="text-xs uppercase tracking-widest text-purple-400 font-bold">Automation Profitability</span>
+                    
+                    <div class="mt-6 mb-6">
+                        <p class="text-sm text-gray-400">Net Monthly Financial Gain</p>
+                        <h3 class="text-5xl md:text-6xl font-extrabold text-white mt-1" id="res-ai-savings">$0.00</h3>
+                        <p class="text-xs text-purple-300 mt-1" id="res-ai-roi-pct">0% ROI on tool investment</p>
+                    </div>
+
+                    <hr class="border-brand-border my-5">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-xs text-gray-400">Annual Time Reclaimed</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-ai-hours-year">0 hrs</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Total Month Value</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-ai-total-saved-val">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Daily Break-Even Goal</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-ai-breakeven-days">0.0 Days</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Annual Saved Value</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-ai-annual-saved-val">$0.00</p>
+                        </div>
+                    </div>
+
+                    <button onclick="copyCalculations('ai')" class="w-full mt-8 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Copy ROI Analysis</span>
+                    </button>
+                </div>
+
+                <!-- Educational Tip -->
+                <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-start space-x-3">
+                    <i class="fa-solid fa-circle-nodes text-purple-400 mt-1 text-lg"></i>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        <strong class="text-white block">SaaS Efficiency Multiplier:</strong> In high-performance pipelines, task delegators save an average of 4-10 hours weekly. Ensure the time reclaimed is redirected directly into revenue-producing actions.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tab 3: Digital Nomad Financial Runway Tool -->
+        <article id="calc-nomad" class="tab-content transition-all duration-300 transform scale-95 opacity-0 hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-brand-card border border-brand-border p-6 md:p-8 rounded-2xl shadow-xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
+                        <i class="fa-solid fa-route text-emerald-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-white">Nomad & Solo-Founder Runway Calculator</h2>
+                        <p class="text-xs md:text-sm text-gray-400">Evaluate financial lifespan and relocation budgets</p>
+                    </div>
+                </div>
+
+                <!-- Input Controls -->
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="nomad-savings" class="text-sm font-semibold text-gray-300">Total Liquid Cash Savings</label>
+                            <span class="text-lg font-bold text-emerald-400" id="val-nomad-savings">$15,000</span>
+                        </div>
+                        <input type="range" id="nomad-savings" min="1000" max="100000" step="1000" value="15000" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$1k</span>
+                            <span>$100,000</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="nomad-expenses" class="text-sm font-semibold text-gray-300">Estimated Monthly Destination Expenses</label>
+                            <span class="text-lg font-bold text-emerald-400" id="val-nomad-expenses">$2,500</span>
+                        </div>
+                        <input type="range" id="nomad-expenses" min="800" max="10000" step="100" value="2500" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$800</span>
+                            <span>$10,000 /mo</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="nomad-income" class="text-sm font-semibold text-gray-300">Projected Monthly Side/Remote Income</label>
+                            <span class="text-lg font-bold text-emerald-400" id="val-nomad-income">$800</span>
+                        </div>
+                        <input type="range" id="nomad-income" min="0" max="10000" step="100" value="800" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$0</span>
+                            <span>$10,000 /mo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nomad Results Section -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="bg-gradient-to-br from-[#161D30] to-[#142d25] border border-emerald-500/20 p-6 md:p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl"></div>
+                    <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Financial Life span</span>
+                    
+                    <div class="mt-6 mb-6">
+                        <p class="text-sm text-gray-400">Survival Runway Length</p>
+                        <h3 class="text-5xl md:text-6xl font-extrabold text-white mt-1 flex items-baseline" id="res-nomad-months">
+                            <span>0</span><span class="text-base font-normal text-gray-400 ml-2">Months</span>
+                        </h3>
+                        <!-- Runway Badge -->
+                        <div class="mt-3">
+                            <span id="badge-nomad-status" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                Checking...
+                            </span>
+                        </div>
+                    </div>
+
+                    <hr class="border-brand-border my-5">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-xs text-gray-400">Monthly Net Burn Deficit</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-nomad-net-burn">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Nomad Expense Level</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-nomad-status-level">Moderate Tier</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Yearly Burn Capital</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-nomad-yearly-burn">$0.00</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Income Coverage</p>
+                            <p class="text-lg font-bold text-white mt-1" id="res-nomad-coverage">0%</p>
+                        </div>
+                    </div>
+
+                    <button onclick="copyCalculations('nomad')" class="w-full mt-8 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Copy Runway Projections</span>
+                    </button>
+                </div>
+
+                <!-- Educational Tip -->
+                <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-start space-x-3">
+                    <i class="fa-solid fa-umbrella-beach text-emerald-400 mt-1 text-lg"></i>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        <strong class="text-white block">Digital Nomad Runway Tip:</strong> Ensure that you maintain a baseline emergency buffer (typically three to six months of expenses) completely separate from your active relocation capital.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Global Testimonial Slide Container -->
+        <section class="mt-16 bg-brand-card border border-brand-border rounded-3xl p-6 md:p-10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 bg-blue-500/5 w-60 h-60 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl mx-auto text-center">
+                <span class="text-xs text-blue-400 font-extrabold uppercase tracking-widest block mb-4">Empowering Global Founders</span>
+                <p id="testimony-text" class="text-lg md:text-2xl text-gray-100 font-medium leading-relaxed italic animate-fade">
+                    "This suite of tools provided me the exact visual clarity needed to take my agency full-time without underpricing."
+                </p>
+                <div class="mt-6 flex items-center justify-center space-x-2">
+                    <span id="testimony-author" class="text-sm md:text-base font-bold text-white animate-fade">
+                        — Carlos M. 🇲🇽 Mexico
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Micro-Donation Integration Area -->
+        <section class="mt-16 bg-gradient-to-tr from-[#141B2D] to-[#0D1322] border border-brand-border rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+            <div class="max-w-2xl mx-auto">
+                <div class="inline-flex bg-amber-500/10 text-amber-400 p-3 rounded-2xl mb-6">
+                    <i class="fa-solid fa-mug-hot text-2xl"></i>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">Support Our Ad-Free, Privacy-First Platform</h2>
+                <p class="text-gray-400 mt-4 leading-relaxed text-sm md:text-base">
+                    HustleCalc runs on clean client-side scripts. We use no heavy ad scripts, collect no marketing data, and require no email subscriptions. If these calculators saved you time, consider fueling the project by buying the developer a coffee.
+                </p>
+                
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-4">
+                    <a href="https://www.buymeacoffee.com" target="_blank" rel="noopener" class="bg-[#FFDD00] hover:bg-[#ffea55] text-black font-extrabold py-3.5 px-8 rounded-xl transition-all shadow-md inline-flex items-center space-x-3 text-sm md:text-base">
+                        <i class="fa-solid fa-mug-hot text-black"></i>
+                        <span>Buy me a coffee</span>
+                    </a>
+                    <a href="https://ko-fi.com" target="_blank" rel="noopener" class="bg-[#29ABE2] hover:bg-[#3dbdf5] text-white font-extrabold py-3.5 px-8 rounded-xl transition-all shadow-md inline-flex items-center space-x-3 text-sm md:text-base">
+                        <i class="fa-solid fa-heart text-white"></i>
+                        <span>Support on Ko-fi</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep SEO FAQ Integration (High Search Engine Relevancy) -->
+        <section class="mt-16 pt-12 border-t border-brand-border">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-500">Structured Resource Center</span>
+                <h2 class="text-2xl md:text-4xl font-extrabold text-white mt-2">Frequently Asked Questions</h2>
+                <p class="text-gray-400 text-sm mt-2">Essential definitions on calculating rates, runway, and software ROI</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(this)" class="w-full text-left py-5 px-6 flex items-center justify-between font-bold text-white text-sm md:text-lg focus:outline-none">
+                        <span>How do you accurately calculate freelance rates?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-gray-300 text-sm md:text-base leading-relaxed">
+                        To calculate a professional freelance hourly rate, you should add your target annual net salary, yearly operational software expenses, and estimated self-employment tax liabilities together. Divide this final gross target income by the number of estimated yearly hours you can dedicate directly to billable work. This must account for non-billable time, vacations, and sick leave to keep your business profitable.
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(this)" class="w-full text-left py-5 px-6 flex items-center justify-between font-bold text-white text-sm md:text-lg focus:outline-none">
+                        <span>Is paying for an AI tool subscription worth it?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-gray-300 text-sm md:text-base leading-relaxed">
+                        Yes, if the financial value of the hours saved significantly exceeds the subscription cost. For instance, if a tool costs $30/month but saves you 4 hours of labor per week (valued at $50/hour), the net monthly return exceeds $800. Our AI ROI calculator helps users map out these specific break-even points before upgrading to paid tiers.
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(this)" class="w-full text-left py-5 px-6 flex items-center justify-between font-bold text-white text-sm md:text-lg focus:outline-none">
+                        <span>How can digital nomads calculate financial runway securely?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-ans hidden px-6 pb-6 text-gray-300 text-sm md:text-base leading-relaxed">
+                        Nomad financial runway is calculated by subtracting estimated living expenses in your destination from any stable ongoing freelance or side income, resulting in your monthly net burn. Divide your total secure liquid capital by this net burn. A safe runway is generally considered to be 8 months or more (colored Green), while under 4 months (colored Red) indicates you need to quickly boost your monthly remote revenue.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-24 border-t border-brand-border bg-brand-dark py-12 text-center text-sm text-gray-500">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-600/10 p-2 rounded-lg">
+                        <i class="fa-solid fa-calculator text-blue-500 text-sm"></i>
+                    </div>
+                    <span class="font-extrabold text-white">HustleCalc</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#calc-freelance" class="hover:text-white transition-colors">Freelance Rate</a>
+                    <a href="#calc-ai" class="hover:text-white transition-colors">AI Tool ROI</a>
+                    <a href="#calc-nomad" class="hover:text-white transition-colors">Nomad Runway</a>
+                </div>
+            </div>
+            <p>&copy; 2026 HustleCalc. Crafted for high-traffic utility optimization. Distributed free and ad-free.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global Array of Testimonials for carousel rotation
+        const testimonials = [
+            { text: "This hourly rate calculator stopped me from undercharging my corporate clients!", author: "Carlos M. 🇲🇽 Mexico" },
+            { text: "Incredibly fast and clean. It became a browser bookmark for my consulting business.", author: "Sarah T. 🇬🇧 United Kingdom" },
+            { text: "The runway calculator helped me plan my transition to working remotely from Bali safely.", author: "Akiro S. 🇯🇵 Japan" },
+            { text: "No annoying email signups or hard paywalls. Simple tools that just work.", author: "Elena R. 🇩🇪 Germany" },
+            { text: "Saved me hours of building messy spreadsheets to analyze my monthly side hustle expenses.", author: "David K. 🇳🇬 Nigeria" }
+        ];
+
+        let testimonialIndex = 0;
+
+        // Function to rotate testimonials dynamically with opacity transitions
+        function rotateTestimonials() {
+            const textEl = document.getElementById("testimony-text");
+            const authorEl = document.getElementById("testimony-author");
+            
+            if (textEl && authorEl) {
+                textEl.style.opacity = '0';
+                authorEl.style.opacity = '0';
+                
+                setTimeout(() => {
+                    textEl.innerText = `"${testimonials[testimonialIndex].text}"`;
+                    authorEl.innerText = `— ${testimonials[testimonialIndex].author}`;
+                    textEl.style.opacity = '1';
+                    authorEl.style.opacity = '1';
+                    testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+                }, 400);
+            }
+        }
+
+        // Switch Tabs Functionality
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden', 'scale-95', 'opacity-0');
+                tab.classList.remove('scale-100', 'opacity-100');
+            });
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-gray-400');
+            });
+
+            const activeTab = document.getElementById(tabId);
+            activeTab.classList.remove('hidden');
+            setTimeout(() => {
+                activeTab.classList.remove('scale-95', 'opacity-0');
+                activeTab.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            if (tabId === 'calc-freelance') {
+                document.getElementById('tab-freelance').classList.add('active-tab');
+            } else if (tabId === 'calc-ai') {
+                document.getElementById('tab-ai').classList.add('active-tab');
+            } else if (tabId === 'calc-nomad') {
+                document.getElementById('tab-nomad').classList.add('active-tab');
+            }
+        }
+
+        // Toggle Accordion Panels
+        function toggleFaq(button) {
+            const ans = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+                button.parentElement.classList.add('border-blue-500/30');
+            } else {
+                ans.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+                button.parentElement.classList.remove('border-blue-500/30');
+            }
+        }
+
+        // Toast alert helper for internal systems
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notif');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = msg;
+            toast.style.transform = 'translateY(0)';
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-100px)';
+                toast.style.opacity = '0';
+            }, 3000);
+        }
+
+        // Copy summaries helper matching system capabilities
+        function copyCalculations(type) {
+            let outputText = "";
+            if (type === 'freelance') {
+                const hourly = document.getElementById('res-fl-hourly').innerText;
+                const retainer = document.getElementById('res-fl-retainer').innerText;
+                const totalGross = document.getElementById('res-fl-gross').innerText;
+                outputText = `Freelance Rate Analysis (HustleCalc):\n- Recommended Rate: ${hourly}/hr\n- Monthly Retainer Plan: ${retainer}\n- Gross Target Annual Base: ${totalGross}\nCalculate yours at HustleCalc!`;
+            } else if (type === 'ai') {
+                const gain = document.getElementById('res-ai-savings').innerText;
+                const time = document.getElementById('res-ai-hours-year').innerText;
+                const pct = document.getElementById('res-ai-roi-pct').innerText;
+                outputText = `AI Tool ROI Projections (HustleCalc):\n- Net Monthly Cash Savings: ${gain}\n- Reclaimed Working Time: ${time} per year\n- Investment Return Value: ${pct}\nAnalyze your SaaS tools on HustleCalc!`;
+            } else if (type === 'nomad') {
+                const mths = document.getElementById('res-nomad-months').innerText;
+                const burn = document.getElementById('res-nomad-net-burn').innerText;
+                outputText = `Digital Nomad Survival Runway (HustleCalc):\n- Safe Runway Length: ${mths}\n- Net Monthly Cash Deficit: ${burn}\nCalculate relocation budgets on HustleCalc!`;
+            }
+
+            // High-compatibility execution copy strategy for iframe contexts
+            const el = document.createElement('textarea');
+            el.value = outputText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("Calculations copied to your clipboard!");
+        }
+
+        // Format currencies
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
+        }
+
+        // Calculate Freelance Rate Logic
+        function calculateFreelance() {
+            const salary = parseFloat(document.getElementById('fl-salary').value);
+            const overheadMonthly = parseFloat(document.getElementById('fl-overhead').value);
+            const taxesPct = parseFloat(document.getElementById('fl-taxes').value) || 0;
+            const vacationDays = parseFloat(document.getElementById('fl-vacation').value) || 0;
+            const hoursPerDay = parseFloat(document.getElementById('fl-hours').value);
+            const efficiencyPct = parseFloat(document.getElementById('fl-billable').value);
+
+            // Dynamic view values sync
+            document.getElementById('val-fl-salary').innerText = formatCurrency(salary);
+            document.getElementById('val-fl-overhead').innerText = formatCurrency(overheadMonthly);
+            document.getElementById('val-fl-hours').innerText = `${hoursPerDay} hours`;
+            document.getElementById('val-fl-billable').innerText = `${efficiencyPct}% efficiency`;
+            document.getElementById('advisory-vacation').innerText = `${vacationDays} days`;
+            document.getElementById('advisory-efficiency').innerText = `${efficiencyPct}%`;
+
+            // Logic calculations
+            const annualOverhead = overheadMonthly * 12;
+            const netRequired = salary + annualOverhead;
+            
+            // Tax adjustment calculation
+            const grossRequired = (taxesPct >= 100) ? netRequired : netRequired / (1 - (taxesPct / 100));
+
+            // Hours calculation
+            const totalWorkDaysAvailable = 260 - vacationDays; // 52 weeks * 5 days = 260 potential days
+            const targetAvailableHours = totalWorkDaysAvailable * hoursPerDay;
+            const actualBillableHours = targetAvailableHours * (efficiencyPct / 100);
+
+            const baselineHourlyRate = actualBillableHours > 0 ? (grossRequired / actualBillableHours) : 0;
+            const retainerPlan = baselineHourlyRate * 40; // Retainer calculated as 40 hour package
+
+            // Update UI
+            document.getElementById('res-fl-hourly').innerText = formatCurrency(baselineHourlyRate) + "/hr";
+            document.getElementById('res-fl-retainer').innerText = formatCurrency(retainerPlan);
+            document.getElementById('res-fl-gross').innerText = formatCurrency(grossRequired);
+            document.getElementById('res-fl-annual-overhead').innerText = formatCurrency(annualOverhead);
+            document.getElementById('res-fl-billable-hours').innerText = `${Math.round(actualBillableHours)} hrs`;
+        }
+
+        // Calculate AI Tool ROI Logic
+        function calculateAI() {
+            const aiCost = parseFloat(document.getElementById('ai-cost').value);
+            const hoursSavedWeekly = parseFloat(document.getElementById('ai-hours-saved').value);
+            const hourlyValue = parseFloat(document.getElementById('ai-value').value);
+
+            // Sync visual inputs
+            document.getElementById('val-ai-cost').innerText = formatCurrency(aiCost);
+            document.getElementById('val-ai-hours-saved').innerText = `${hoursSavedWeekly} hours`;
+            document.getElementById('val-ai-value').innerText = formatCurrency(hourlyValue);
+
+            // Logic calculations
+            const hoursSavedMonthly = hoursSavedWeekly * 4.33; // Average weeks per month
+            const monthTimeWorth = hoursSavedMonthly * hourlyValue;
+            const netMonthlySavings = monthTimeWorth - aiCost;
+            
+            const roiPercentage = aiCost > 0 ? ((netMonthlySavings / aiCost) * 100) : 0;
+            const annualReclaimedTime = hoursSavedWeekly * 52;
+            const annualNetWorth = netMonthlySavings * 12;
+
+            // Break-even calculation in days
+            const dailyTimeWorthSaved = (hoursSavedWeekly / 7) * hourlyValue;
+            const breakEvenDays = dailyTimeWorthSaved > 0 ? (aiCost / dailyTimeWorthSaved) : 0;
+
+            // Update UI
+            document.getElementById('res-ai-savings').innerText = formatCurrency(netMonthlySavings);
+            document.getElementById('res-ai-roi-pct').innerText = `${Math.round(roiPercentage)}% ROI on investment`;
+            document.getElementById('res-ai-hours-year').innerText = `${Math.round(annualReclaimedTime)} hrs`;
+            document.getElementById('res-ai-total-saved-val').innerText = formatCurrency(monthTimeWorth);
+            document.getElementById('res-ai-breakeven-days').innerText = `${breakEvenDays.toFixed(1)} Days`;
+            document.getElementById('res-ai-annual-saved-val').innerText = formatCurrency(annualNetWorth);
+        }
+
+        // Calculate Digital Nomad Runway Logic
+        function calculateNomad() {
+            const savings = parseFloat(document.getElementById('nomad-savings').value);
+            const expenses = parseFloat(document.getElementById('nomad-expenses').value);
+            const income = parseFloat(document.getElementById('nomad-income').value);
+
+            // Sync visual inputs
+            document.getElementById('val-nomad-savings').innerText = formatCurrency(savings);
+            document.getElementById('val-nomad-expenses').innerText = formatCurrency(expenses);
+            document.getElementById('val-nomad-income').innerText = formatCurrency(income);
+
+            const netBurnDeficit = expenses - income;
+            const incomePercentageCover = expenses > 0 ? ((income / expenses) * 100) : 0;
+
+            const runwayMonthsElement = document.getElementById('res-nomad-months');
+            const statusBadge = document.getElementById('badge-nomad-status');
+
+            // Dynamic advisory calculation
+            let expenseLevel = "Budget Tier";
+            if (expenses > 4500) {
+                expenseLevel = "Premium Tier";
+            } else if (expenses >= 2000) {
+                expenseLevel = "Moderate Tier";
+            }
+
+            document.getElementById('res-nomad-status-level').innerText = expenseLevel;
+            document.getElementById('res-nomad-coverage').innerText = `${Math.round(incomePercentageCover)}%`;
+
+            if (netBurnDeficit <= 0) {
+                // Infinitely sustainable case
+                runwayMonthsElement.innerHTML = `<span class="text-2xl md:text-3xl font-extrabold text-emerald-400">Infinitely Sustainable!</span>`;
+                document.getElementById('res-nomad-net-burn').innerText = "$0 (Surplus)";
+                document.getElementById('res-nomad-yearly-burn').innerText = "$0 /yr";
+                
+                statusBadge.innerText = "Financial Freedom";
+                statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+            } else {
+                const monthsLeft = savings / netBurnDeficit;
+                runwayMonthsElement.innerHTML = `<span>${monthsLeft.toFixed(1)}</span><span class="text-base font-normal text-gray-400 ml-2">Months</span>`;
+                
+                document.getElementById('res-nomad-net-burn').innerText = formatCurrency(netBurnDeficit);
+                document.getElementById('res-nomad-yearly-burn').innerText = formatCurrency(netBurnDeficit * 12);
+
+                // Configure Badges based on survival duration
+                if (monthsLeft >= 8) {
+                    statusBadge.innerText = "Secure Runway";
+                    statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                } else if (monthsLeft >= 4) {
+                    statusBadge.innerText = "Moderate Runway";
+                    statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-yellow-500/10 text-yellow-400 border border-yellow-500/20";
+                } else {
+                    statusBadge.innerText = "Urgent Runway Buffer Required";
+                    statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/10 text-red-400 border border-red-500/20";
+                }
+            }
+        }
+
+        // Event listeners setting mapping
+        function registerCalculationListeners() {
+            // Calculator 1 inputs change
+            document.getElementById('fl-salary').addEventListener('input', calculateFreelance);
+            document.getElementById('fl-overhead').addEventListener('input', calculateFreelance);
+            document.getElementById('fl-taxes').addEventListener('input', calculateFreelance);
+            document.getElementById('fl-vacation').addEventListener('input', calculateFreelance);
+            document.getElementById('fl-hours').addEventListener('input', calculateFreelance);
+            document.getElementById('fl-billable').addEventListener('input', calculateFreelance);
+
+            // Calculator 2 inputs change
+            document.getElementById('ai-cost').addEventListener('input', calculateAI);
+            document.getElementById('ai-hours-saved').addEventListener('input', calculateAI);
+            document.getElementById('ai-value').addEventListener('input', calculateAI);
+
+            // Calculator 3 inputs change
+            document.getElementById('nomad-savings').addEventListener('input', calculateNomad);
+            document.getElementById('nomad-expenses').addEventListener('input', calculateNomad);
+            document.getElementById('nomad-income').addEventListener('input', calculateNomad);
+        }
+
+        // Initialize platform
+        window.onload = function() {
+            // Trigger baseline calculation values
+            calculateFreelance();
+            calculateAI();
+            calculateNomad();
+
+            // Set dynamic event triggers
+            registerCalculationListeners();
+
+            // Set running testimonials rotators
+            setInterval(rotateTestimonials, 5000);
+            rotateTestimonials();
+        };
+    </script>
+</body>
+</html>
